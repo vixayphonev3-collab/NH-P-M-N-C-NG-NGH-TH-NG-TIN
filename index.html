@@ -1,585 +1,250 @@
+```html
 <!DOCTYPE html>
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI in Education - Group 2 | Trường Đại học Nghệ An</title>
+    <title>Nhóm 2 - Ứng dụng Trí tuệ nhân tạo (AI) trong học tập</title>
     <style>
         :root {
-            --primary: #0f4c81;
-            --primary-dark: #0a3258;
-            --accent: #d92b2b;
-            --bg: #f4f7fb;
-            --card: #ffffff;
+            --primary: #2563eb;
+            --secondary: #0f172a;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
             --text: #1e293b;
-            --muted: #64748b;
             --border: #e2e8f0;
         }
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            line-height: 1.6;
-        }
-        /* Navbar */
-        nav {
-            background: var(--primary-dark);
-            color: #fff;
-            padding: 12px 20px;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-        }
-        .nav-brand { font-weight: 700; font-size: 1.1rem; display: flex; align-items: center; gap: 8px; }
-        .nav-links { display: flex; flex-wrap: wrap; gap: 14px; }
-        .nav-links a { color: #e2e8f0; text-decoration: none; font-size: 0.9rem; transition: 0.2s; }
-        .nav-links a:hover { color: #fff; text-decoration: underline; }
-        .lang-switcher { display: flex; flex-wrap: wrap; gap: 5px; }
-        .lang-btn {
-            background: rgba(255,255,255,0.15);
-            color: #fff;
-            border: 1px solid rgba(255,255,255,0.3);
-            padding: 5px 10px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 0.8rem;
-            font-weight: 600;
-            transition: 0.2s;
-        }
-        .lang-btn:hover { background: rgba(255,255,255,0.28); }
-        .lang-btn.active { background: #fff; color: var(--primary-dark); }
-
-        /* Hero */
-        header {
-            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
-            color: #fff;
-            text-align: center;
-            padding: 55px 20px;
-        }
-        .uni-badge {
-            display: inline-block;
-            background: rgba(255,255,255,0.18);
-            padding: 6px 16px;
-            border-radius: 20px;
-            font-size: 0.9rem;
-            margin-bottom: 16px;
-        }
-        header h1 { font-size: 2.1rem; margin-bottom: 10px; }
-        header p { max-width: 780px; margin: 0 auto 8px; opacity: 0.95; }
-
-        /* Container */
-        .container { max-width: 1120px; margin: 0 auto; padding: 30px 20px; }
-        section { margin-bottom: 42px; }
-        .section-title {
-            font-size: 1.5rem;
-            color: var(--primary-dark);
-            border-left: 5px solid var(--accent);
-            padding-left: 12px;
-            margin-bottom: 18px;
-        }
-
-        /* Cards & Grid */
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
-        .card {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 20px;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.04);
-        }
-        .card h3 { color: var(--primary); margin-bottom: 8px; font-size: 1.1rem; }
-
-        /* Members */
-        .member-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px; }
-        .member-card {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 20px 15px;
-            text-align: center;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-        }
-        .avatar-wrap {
-            width: 105px;
-            height: 105px;
-            margin: 0 auto 12px;
-            border-radius: 50%;
-            overflow: hidden;
-            border: 3px solid var(--primary);
-            background: #e2e8f0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.8rem;
-            font-weight: 700;
-            color: var(--primary);
-        }
-        .avatar-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
-        .member-name { font-weight: 700; color: var(--primary-dark); font-size: 1rem; margin-bottom: 4px; }
-        .member-id { font-size: 0.85rem; color: var(--accent); font-weight: 600; margin-bottom: 6px; }
-        .member-role {
-            display: inline-block;
-            background: #e0f2fe;
-            color: var(--primary);
-            padding: 3px 10px;
-            border-radius: 12px;
-            font-size: 0.8rem;
-            font-weight: 600;
-            margin-bottom: 8px;
-        }
-        .member-task { font-size: 0.85rem; color: var(--muted); }
-
-        /* Table */
-        .table-wrap { overflow-x: auto; background: var(--card); border-radius: 12px; border: 1px solid var(--border); }
-        table { width: 100%; border-collapse: collapse; min-width: 600px; }
-        th, td { padding: 12px 14px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
-        th { background: var(--primary); color: #fff; font-weight: 600; }
-        tr:last-child td { border-bottom: none; }
-
-        /* Prompt Box */
-        .prompt-box {
-            background: #0f172a;
-            color: #e2e8f0;
-            padding: 18px;
-            border-radius: 10px;
-            font-family: Consolas, monospace;
-            font-size: 0.92rem;
-            margin-top: 10px;
-        }
-
-        /* Language display rules */
-        .lang-line { display: block; margin-bottom: 4px; }
-        .lang-line:last-child { margin-bottom: 0; }
-        .lang-line.la { color: #334155; }
-        header .lang-line.la, header .lang-line.en { color: #dbeafe; font-size: 0.96em; }
-        .tag-lang {
-            display: inline-block;
-            font-size: 0.72em;
-            font-weight: 700;
-            padding: 1px 5px;
-            border-radius: 4px;
-            margin-right: 5px;
-            background: rgba(15, 76, 129, 0.12);
-            color: var(--primary);
-            vertical-align: middle;
-        }
-        header .tag-lang, th .tag-lang { background: rgba(255,255,255,0.22); color: #fff; }
-
-        /* Footer */
-        footer {
-            background: var(--primary-dark);
-            color: #cbd5e1;
-            text-align: center;
-            padding: 25px 20px;
-            font-size: 0.9rem;
-        }
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; background-color: var(--bg); color: var(--text); line-height: 1.6; margin: 0; }
+        header { background: linear-gradient(135deg, #1e3a8a, #3b82f6); color: white; padding: 2.5rem 1rem; text-align: center; }
+        .container { max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+        .lang-switch { text-align: center; margin-bottom: 2rem; }
+        .lang-btn { background: var(--card-bg); border: 1px solid var(--border); padding: 0.5rem 1rem; margin: 0 0.5rem; font-size: 1rem; cursor: pointer; border-radius: 8px; }
+        .lang-btn:hover { border-color: var(--primary); }
+        .card { background: var(--card-bg); border-radius: 12px; padding: 1.5rem; margin-bottom: 2rem; box-shadow: 0 4px 6px rgba(0,0,0,0.05); border: 1px solid var(--border); }
+        table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+        th, td { padding: 1rem; text-align: left; border-bottom: 1px solid var(--border); }
+        th { background-color: #f1f5f9; }
+        .quiz-option { display: block; margin: 0.5rem 0; padding: 0.75rem; background: #f8fafc; border: 1px solid var(--border); border-radius: 6px; cursor: pointer; }
+        .feedback { margin-top: 1rem; padding: 1rem; border-radius: 6px; display: none; }
+        .correct { background-color: #dcfce7; color: #166534; }
+        .wrong { background-color: #fee2e2; color: #991b1b; }
     </style>
 </head>
 <body>
 
-<nav>
-    <div class="nav-brand">🎓 NAU - NHÓM 2</div>
-    <div class="nav-links">
-        <a href="#intro" data-i18n="nav_intro"></a>
-        <a href="#apps" data-i18n="nav_apps"></a>
-        <a href="#prompt" data-i18n="nav_prompt"></a>
-        <a href="#ethics" data-i18n="nav_ethics"></a>
-        <a href="#members" data-i18n="nav_members"></a>
-    </div>
-    <div class="lang-switcher">
-        <button class="lang-btn active" onclick="setMode('vn', this)">VN</button>
-        <button class="lang-btn" onclick="setMode('la', this)">LA</button>
-        <button class="lang-btn" onclick="setMode('en', this)">EN</button>
-        <button class="lang-btn" onclick="setMode('vn-la', this)">VN-LA</button>
-        <button class="lang-btn" onclick="setMode('vn-en', this)">VN-EN</button>
-        <button class="lang-btn" onclick="setMode('en-la', this)">EN-LA</button>
-    </div>
-</nav>
-
 <header>
-    <div class="uni-badge" data-i18n="uni_name"></div>
-    <h1 data-i18n="hero_title"></h1>
-    <p data-i18n="hero_sub"></p>
-    <p style="font-size:0.9rem; opacity:0.85;" data-i18n="hero_meta"></p>
+    <h1 id="title">Nhóm 2 - Ứng dụng Trí tuệ nhân tạo (AI) trong học tập</h1>
+    <p id="subtitle">Khám phá sức mạnh của AI trong việc nâng cao hiệu quả học tập</p>
 </header>
 
 <div class="container">
+    <div class="lang-switch">
+        <button class="lang-btn" onclick="switchLanguage('vi')">🇻🇳 Tiếng Việt</button>
+        <button class="lang-btn" onclick="switchLanguage('lo')">🇱🇦 ພາສາລາວ</button>
+        <button class="lang-btn" onclick="switchLanguage('en')">🇬🇧 English</button>
+    </div>
 
-    <!-- Section 1: Intro -->
-    <section id="intro">
-        <h2 class="section-title" data-i18n="sec_intro"></h2>
-        <div class="grid">
-            <div class="card">
-                <h3 data-i18n="ai_title"></h3>
-                <p data-i18n="ai_desc"></p>
-            </div>
-            <div class="card">
-                <h3 data-i18n="gpt_title"></h3>
-                <p data-i18n="gpt_desc"></p>
-            </div>
-            <div class="card">
-                <h3 data-i18n="goal_title"></h3>
-                <p data-i18n="goal_desc"></p>
-            </div>
+    <div class="card">
+        <h2 id="team-title">Thành viên Nhóm 2</h2>
+        <ul id="team-list">
+            <li>Anouphap Soulihong</li>
+            <li>Phokham Vilaphong</li>
+            <li>Xaiyachak Songkan</li>
+            <li>Khamvongsa Ekkasith</li>
+            <li>Phommathep Vixayphone</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h2 id="compare-title">So sánh: Học truyền thống vs Học cùng AI</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th id="th-aspect">Khía cạnh</th>
+                    <th id="th-traditional">Học truyền thống</th>
+                    <th id="th-ai">Học cùng AI</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td id="td-aspect-1">Tìm kiếm thông tin</td>
+                    <td id="td-trad-1">Tra sách, tìm kiếm thủ công mất nhiều thời gian</td>
+                    <td id="td-ai-1">Tóm tắt và tìm thông tin chính xác trong vài giây</td>
+                </tr>
+                <tr>
+                    <td id="td-aspect-2">Giải đáp thắc mắc</td>
+                    <td id="td-trad-2">Chờ đến giờ lên lớp để hỏi giáo viên</td>
+                    <td id="td-ai-2">Được giải đáp 24/7 với giải thích chi tiết</td>
+                </tr>
+                <tr>
+                    <td id="td-aspect-3">Cá nhân hóa lộ trình</td>
+                    <td id="td-trad-3">Học theo giáo trình chung của lớp</td>
+                    <td id="td-ai-3">Tạo lộ trình học tập riêng theo năng lực cá nhân</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="card">
+        <h2 id="quiz-title">Kiểm tra kiến thức (5 câu hỏi)</h2>
+        
+        <div style="margin-bottom: 2rem;">
+            <p><strong>1. AI giúp ích gì lớn nhất cho việc học tập?</strong></p>
+            <label class="quiz-option"><input type="radio" name="q1" value="wrong"> A. Thay thế hoàn toàn tư duy của học sinh</label>
+            <label class="quiz-option"><input type="radio" name="q1" value="correct"> B. Hỗ trợ giải thích nhanh và cá nhân hóa việc học</label>
+            <label class="quiz-option"><input type="radio" name="q1" value="wrong"> C. Chỉ dùng để làm hộ bài tập về nhà</label>
+            <button onclick="checkAnswer(1, this)">Kiểm tra</button>
+            <div id="feedback-1" class="feedback"></div>
         </div>
-    </section>
 
-    <!-- Section 2: Applications -->
-    <section id="apps">
-        <h2 class="section-title" data-i18n="sec_apps"></h2>
-        <div class="table-wrap">
-            <table>
-                <thead>
-                    <tr>
-                        <th data-i18n="th_func"></th>
-                        <th data-i18n="th_desc"></th>
-                        <th data-i18n="th_example"></th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><strong data-i18n="app1_t"></strong></td>
-                        <td data-i18n="app1_d"></td>
-                        <td data-i18n="app1_e"></td>
-                    </tr>
-                    <tr>
-                        <td><strong data-i18n="app2_t"></strong></td>
-                        <td data-i18n="app2_d"></td>
-                        <td data-i18n="app2_e"></td>
-                    </tr>
-                    <tr>
-                        <td><strong data-i18n="app3_t"></strong></td>
-                        <td data-i18n="app3_d"></td>
-                        <td data-i18n="app3_e"></td>
-                    </tr>
-                    <tr>
-                        <td><strong data-i18n="app4_t"></strong></td>
-                        <td data-i18n="app4_d"></td>
-                        <td data-i18n="app4_e"></td>
-                    </tr>
-                    <tr>
-                        <td><strong data-i18n="app5_t"></strong></td>
-                        <td data-i18n="app5_d"></td>
-                        <td data-i18n="app5_e"></td>
-                    </tr>
-                </tbody>
-            </table>
+        <div style="margin-bottom: 2rem;">
+            <p><strong>2. Khi tra cứu tài liệu khó, bạn nên làm gì với AI?</strong></p>
+            <label class="quiz-option"><input type="radio" name="q2" value="wrong"> A. Sao chép toàn bộ câu trả lời mà không đọc</label>
+            <label class="quiz-option"><input type="radio" name="q2" value="wrong"> B. Tin tưởng tuyệt đối 100% không cần kiểm chứng</label>
+            <label class="quiz-option"><input type="radio" name="q2" value="correct"> C. Dùng AI gợi ý ý tưởng và tự tổng hợp lại</label>
+            <button onclick="checkAnswer(2, this)">Kiểm tra</button>
+            <div id="feedback-2" class="feedback"></div>
         </div>
-    </section>
 
-    <!-- Section 3: Prompting -->
-    <section id="prompt">
-        <h2 class="section-title" data-i18n="sec_prompt"></h2>
-        <div class="card">
-            <p data-i18n="prompt_intro"></p>
-            <div class="prompt-box" data-i18n="prompt_sample"></div>
+        <div style="margin-bottom: 2rem;">
+            <p><strong>3. AI có thể hỗ trợ học ngoại ngữ như thế nào?</strong></p>
+            <label class="quiz-option"><input type="radio" name="q3" value="wrong"> A. Chỉ dịch được từ đơn giản</label>
+            <label class="quiz-option"><input type="radio" name="q3" value="correct"> B. Luyện giao tiếp, sửa phát âm và ngữ pháp</label>
+            <label class="quiz-option"><input type="radio" name="q3" value="wrong"> C. AI không hỗ trợ học ngoại ngữ</label>
+            <button onclick="checkAnswer(3, this)">Kiểm tra</button>
+            <div id="feedback-3" class="feedback"></div>
         </div>
-    </section>
 
-    <!-- Section 4: Ethics & Safety -->
-    <section id="ethics">
-        <h2 class="section-title" data-i18n="sec_ethics"></h2>
-        <div class="grid">
-            <div class="card">
-                <h3 data-i18n="eth1_t"></h3>
-                <p data-i18n="eth1_d"></p>
-            </div>
-            <div class="card">
-                <h3 data-i18n="eth2_t"></h3>
-                <p data-i18n="eth2_d"></p>
-            </div>
-            <div class="card">
-                <h3 data-i18n="eth3_t"></h3>
-                <p data-i18n="eth3_d"></p>
-            </div>
-            <div class="card">
-                <h3 data-i18n="eth4_t"></h3>
-                <p data-i18n="eth4_d"></p>
-            </div>
+        <div style="margin-bottom: 2rem;">
+            <p><strong>4. Lợi ích của việc cá nhân hóa học tập với AI là gì?</strong></p>
+            <label class="quiz-option"><input type="radio" name="q4" value="correct"> A. Học đúng tốc độ và lỗ hổng kiến thức của bản thân</label>
+            <label class="quiz-option"><input type="radio" name="q4" value="wrong"> B. Mọi học sinh đều phải học giống hệt nhau</label>
+            <label class="quiz-option"><input type="radio" name="q4" value="wrong"> C. Học nhanh hơn mà không cần hiểu bản chất</label>
+            <button onclick="checkAnswer(4, this)">Kiểm tra</button>
+            <div id="feedback-4" class="feedback"></div>
         </div>
-    </section>
 
-    <!-- Section 5: Members -->
-    <section id="members">
-        <h2 class="section-title" data-i18n="sec_members"></h2>
-        <div class="member-grid">
-            <!-- Member 1 -->
-            <div class="member-card">
-                <div class="avatar-wrap">
-                    <img src="member1.jpg" alt="Anouphap Soulihong" onerror="this.style.display='none'; this.parentElement.textContent='AS';">
-                </div>
-                <div class="member-name">Anouphap Soulihong</div>
-                <div class="member-id">MSV: 26ATT361</div>
-                <div class="member-role" data-i18n="role_1"></div>
-                <div class="member-task" data-i18n="task_1"></div>
-            </div>
-            <!-- Member 2 -->
-            <div class="member-card">
-                <div class="avatar-wrap">
-                    <img src="member2.jpg" alt="Phokham Vilaphong" onerror="this.style.display='none'; this.parentElement.textContent='PV';">
-                </div>
-                <div class="member-name">Phokham Vilaphong</div>
-                <div class="member-id">MSV: 26ATT360</div>
-                <div class="member-role" data-i18n="role_2"></div>
-                <div class="member-task" data-i18n="task_2"></div>
-            </div>
-            <!-- Member 3 -->
-            <div class="member-card">
-                <div class="avatar-wrap">
-                    <img src="member3.jpg" alt="Xaiyachak Songkan" onerror="this.style.display='none'; this.parentElement.textContent='XS';">
-                </div>
-                <div class="member-name">Xaiyachak Songkan</div>
-                <div class="member-id">MSV: 26ATT353</div>
-                <div class="member-role" data-i18n="role_3"></div>
-                <div class="member-task" data-i18n="task_3"></div>
-            </div>
-            <!-- Member 4 -->
-            <div class="member-card">
-                <div class="avatar-wrap">
-                    <img src="member4.jpg" alt="Khamvongsa Ekkasith" onerror="this.style.display='none'; this.parentElement.textContent='KE';">
-                </div>
-                <div class="member-name">Khamvongsa Ekkasith</div>
-                <div class="member-id">MSV: 26ATT367</div>
-                <div class="member-role" data-i18n="role_4"></div>
-                <div class="member-task" data-i18n="task_4"></div>
-            </div>
-            <!-- Member 5 -->
-            <div class="member-card">
-                <div class="avatar-wrap">
-                    <img src="member5.jpg" alt="Phommathep Vixayphone" onerror="this.style.display='none'; this.parentElement.textContent='PV';">
-                </div>
-                <div class="member-name">Phommathep Vixayphone</div>
-                <div class="member-id">MSV: 26ATT368</div>
-                <div class="member-role" data-i18n="role_5"></div>
-                <div class="member-task" data-i18n="task_5"></div>
-            </div>
+        <div style="margin-bottom: 2rem;">
+            <p><strong>5. Điều gì quan trọng nhất khi sử dụng AI trong học tập?</strong></p>
+            <label class="quiz-option"><input type="radio" name="q5" value="wrong"> A. Dùng AI để làm hết mọi việc</label>
+            <label class="quiz-option"><input type="radio" name="q5" value="correct"> B. Giữ tư duy phản biện và tự mình kiểm chứng thông tin</label>
+            <label class="quiz-option"><input type="radio" name="q5" value="wrong"> C. Không bao giờ chia sẻ công cụ AI cho bạn bè</label>
+            <button onclick="checkAnswer(5, this)">Kiểm tra</button>
+            <div id="feedback-5" class="feedback"></div>
         </div>
-    </section>
-
+    </div>
 </div>
 
-<footer>
-    <p data-i18n="footer_text"></p>
-</footer>
-
 <script>
-    const i18nData = {
-        nav_intro: { vn: "Giới thiệu", la: "ບົດນຳ", en: "Introduction" },
-        nav_apps: { vn: "Ứng dụng", la: "ການນຳໃຊ້", en: "Applications" },
-        nav_prompt: { vn: "Câu lệnh (Prompt)", la: "ຄຳສັ່ງ (Prompt)", en: "Prompting" },
-        nav_ethics: { vn: "Nguyên tắc", la: "ຫຼັກການ", en: "Principles" },
-        nav_members: { vn: "Thành viên", la: "ສະມາຊິກກຸ່ມ", en: "Team" },
-
-        uni_name: {
-            vn: "TRƯỜNG ĐẠI HỌC NGHỆ AN | NGÀNH CNTT (K13 - 2026–2027)",
-            la: "ມະຫາວິທະຍາໄລ ເງະອານ | ສາຂາເຕັກໂນໂລຊີຂໍ້ມູນຂ່າວສານ (K13 - 2026–2027)",
-            en: "NGHE AN UNIVERSITY | INFORMATION TECHNOLOGY (K13 - 2026–2027)"
+    const translations = {
+        vi: {
+            title: "Nhóm 2 - Ứng dụng Trí tuệ nhân tạo (AI) trong học tập",
+            subtitle: "Khám phá sức mạnh của AI trong việc nâng cao hiệu quả học tập",
+            teamTitle: "Thành viên Nhóm 2",
+            compareTitle: "So sánh: Học truyền thống vs Học cùng AI",
+            thAspect: "Khía cạnh",
+            thTrad: "Học truyền thống",
+            thAI: "Học cùng AI",
+            tdAspect1: "Tìm kiếm thông tin",
+            tdTrad1: "Tra sách, tìm kiếm thủ công mất nhiều thời gian",
+            tdAI1: "Tóm tắt và tìm thông tin chính xác trong vài giây",
+            tdAspect2: "Giải đáp thắc mắc",
+            tdTrad2: "Chờ đến giờ lên lớp để hỏi giáo viên",
+            tdAI2: "Được giải đáp 24/7 với giải thích chi tiết",
+            tdAspect3: "Cá nhân hóa lộ trình",
+            tdTrad3: "Học theo giáo trình chung của lớp",
+            tdAI3: "Tạo lộ trình học tập riêng theo năng lực cá nhân",
+            quizTitle: "Kiểm tra kiến thức (5 câu hỏi)",
+            fbCorrect: "Chính xác! Bạn đã hiểu rõ về công cụ này.",
+            fbWrong: "Chưa chính xác. Hãy đọc kỹ lại nội dung và thử lại nhé!"
         },
-        hero_title: {
-            vn: "Ứng dụng Trí tuệ nhân tạo (AI) trong học tập",
-            la: "ການນຳໃຊ້ປັນຍາປະດິດ (AI) ເຂົ້າໃນການຮຽນຮູ້",
-            en: "Artificial Intelligence (AI) Applications in Education"
+        lo: {
+            title: "ກຸ່ມ 2 - ການນຳໃຊ້ AI ໃນການຮຽນຮູ້",
+            subtitle: "ຄົ້ນພົບພະລັງຂອງ AI ໃນການຍົກລະດັບປະສິດທິພາບການຮຽນ",
+            teamTitle: "ສະມາຊິກກຸ່ມ 2",
+            compareTitle: "ປຽບທຽບ: ການຮຽນແບບດັ້ງເດີມ vs ຮຽນກັບ AI",
+            thAspect: "ດ້ານຕ່າງໆ",
+            thTrad: "ຮຽນແບບດັ້ງເດີມ",
+            thAI: "ຮຽນກັບ AI",
+            tdAspect1: "ຊອກຫາຂໍ້ມູນ",
+            tdTrad1: "ຄົ້ນຫາໃນປຶ້ມ, ໃຊ້ເວລາຫຼາຍ",
+            tdAI1: "ສະຫຼຸບ ແລະ ຊອກຫາຂໍ້ມູນທີ່ຊັດເຈນໃນວິນາທີ",
+            tdAspect2: "ແກ້ໄຂຂໍ້ຂ້ອງໃຈ",
+            tdTrad2: "ຖ້າຮອດເວລາຂຶ້ນຫ້ອງເພື່ອຖາມຄູ",
+            tdAI2: "ຕອບຂໍ້ຂ້ອງໃຈ 24/7 ພ້ອມຄຳອະທິບາຍລະອຽດ",
+            tdAspect3: "ປັບແຕ່ງການຮຽນສ່ວນຕົວ",
+            tdTrad3: "ຮຽນຕາມຫຼັກສູດລວມຂອງຫ້ອງ",
+            tdAI3: "ສ້າງເສັ້ນທາງການຮຽນສ່ວນຕົວຕາມຄວາມສາມາດ",
+            quizTitle: "ກວດສອບຄວາມຮູ້ (5 ຂໍ້)",
+            fbCorrect: "ຖືກຕ້ອງ! ເຈົ້າເຂົ້າໃຈດີກ່ຽວກັບເຄື່ອງມືນີ້.",
+            fbWrong: "ຍັງບໍ່ທັນຖືກ. ລອງອ່ານເນື້ອໃນຄືນໃໝ່ແລ້ວລອງໃໝ່ເດີ້!"
         },
-        hero_sub: {
-            vn: "Báo cáo đồ án học phần Nhập môn Công nghệ thông tin – Tìm hiểu ChatGPT và cách ứng dụng hiệu quả, an toàn, có trách nhiệm cho sinh viên.",
-            la: "ບົດລາຍງານວິຊາພື້ນຖານເຕັກໂນໂລຊີຂໍ້ມູນຂ່າວສານ – ຊອກຮູ້ ChatGPT ແລະ ວິທີການນຳໃຊ້ຢ່າງມີປະສິດທິພາບ, ປອດໄພ ແລະ ມີຄວາມຮັບຜິດຊອບສຳລັບນັກສຶກສາ.",
-            en: "Introduction to Information Technology project – Exploring ChatGPT and how students can use it effectively, safely, and responsibly."
-        },
-        hero_meta: {
-            vn: "Nhóm thực hiện: Nhóm 2 | GVHD: ThS. Lê Thị Cẩm Mỹ",
-            la: "ກຸ່ມປະຕິບັດ: ກຸ່ມ 2 | ອາຈານທີ່ປຶກສາ: ThS. Lê Thị Cẩm Mỹ",
-            en: "Group: Group 2 | Advisor: MSc. Le Thi Cam My"
-        },
-
-        sec_intro: {
-            vn: "1. Tổng quan về AI và ChatGPT",
-            la: "1. ພາບລວມກ່ຽວກັບ AI ແລະ ChatGPT",
-            en: "1. Overview of AI and ChatGPT"
-        },
-        ai_title: {
-            vn: "Trí tuệ nhân tạo (AI)",
-            la: "ປັນຍາປະດິດ (AI)",
-            en: "Artificial Intelligence (AI)"
-        },
-        ai_desc: {
-            vn: "Lĩnh vực phát triển các hệ thống máy tính có khả năng thực hiện nhiệm vụ như nhận dạng mẫu, xử lý ngôn ngữ, phân tích dữ liệu và hỗ trợ ra quyết định.",
-            la: "ຂະແໜງການພັດທະນາລະບົບຄອມພິວເຕີທີ່ສາມາດເຮັດວຽກຄືກັບປັນຍາຂອງມະນຸດ ເຊັ່ນ: ການປະມວນຜົນພາສາ, ວິເຄາະຂໍ້ມູນ ແລະ ຊ່ວຍຕັດສິນໃຈ.",
-            en: "The field of developing computer systems capable of tasks such as pattern recognition, language processing, data analysis, and decision support."
-        },
-        gpt_title: {
-            vn: "ChatGPT (OpenAI)",
-            la: "ChatGPT (OpenAI)",
-            en: "ChatGPT (OpenAI)"
-        },
-        gpt_desc: {
-            vn: "Công cụ AI hội thoại do OpenAI phát triển, giúp sinh viên hỏi đáp bằng ngôn ngữ tự nhiên nhưng vẫn cần kiểm chứng với giáo trình.",
-            la: "ເຄື່ອງມື AI ສົນທະນາທີ່ພັດທະນາໂດຍ OpenAI ຊ່ວຍໃຫ້ນັກສຶກສາຖາມ-ຕອບດ້ວຍພາສາທຳມະຊາດ ແຕ່ຍັງຕ້ອງກວດສອບກັບຕຳລາຮຽນ.",
-            en: "A conversational AI tool developed by OpenAI that lets students interact in natural language, though outputs must still be verified against textbooks."
-        },
-        goal_title: {
-            vn: "Mục tiêu đồ án",
-            la: "ຈຸດປະສົງຂອງໂຄງການ",
-            en: "Project Objective"
-        },
-        goal_desc: {
-            vn: "Xây dựng website giới thiệu ChatGPT, chức năng học tập, cách viết câu lệnh (prompt) và nguyên tắc sử dụng AI có trách nhiệm.",
-            la: "ສ້າງເວັບໄຊແນະນຳ ChatGPT, ໜ້າທີ່ໃນການຮຽນ, ວິທີຂຽນຄຳສັ່ງ (prompt) ແລະ ຫຼັກການນຳໃຊ້ AI ຢ່າງມີຄວາມຮັບຜິດຊອບ.",
-            en: "Build an educational website introducing ChatGPT, its learning functions, effective prompting, and responsible AI usage principles."
-        },
-
-        sec_apps: {
-            vn: "2. Chức năng và ứng dụng trong học tập",
-            la: "2. ໜ້າທີ່ ແລະ ການນຳໃຊ້ເຂົ້າໃນການຮຽນຮູ້",
-            en: "2. Functions and Learning Applications"
-        },
-        th_func: { vn: "Chức năng", la: "ໜ້າທີ່", en: "Function" },
-        th_desc: { vn: "Mô tả", la: "ລາຍລະອຽດ", en: "Description" },
-        th_example: { vn: "Ví dụ học tập", la: "ຕົວຢ່າງໃນການຮຽນ", en: "Learning Example" },
-
-        app1_t: { vn: "Hỏi đáp và giải thích", la: "ຖາມ-ຕອບ ແລະ ອະທິບາຍ", en: "Q&A and Explanation" },
-        app1_d: { vn: "Diễn giải khái niệm theo mức độ người học yêu cầu.", la: "ອະທິບາຍແນວຄວາມຄິດຕາມລະດັບທີ່ຜູ້ຮຽນຕ້ອງການ.", en: "Explain concepts at the learner's requested level." },
-        app1_e: { vn: "Giải thích khái niệm hệ điều hành bằng ngôn ngữ đơn giản.", la: "ອະທິບາຍລະບົບປະຕິບັດການດ້ວຍພາສາທີ່ເຂົ້າໃຈງ່າຍ.", en: "Explain operating systems in simple language." },
-
-        app2_t: { vn: "Tóm tắt và hệ thống hóa", la: "ສະຫຼຸບ ແລະ ຈັດລະບົບ", en: "Summarization & Organization" },
-        app2_d: { vn: "Tóm tắt nội dung, phân nhóm ý và tạo dàn ý.", la: "ສະຫຼຸບເນື້ອໃນ, ຈັດກຸ່ມແນວຄິດ ແລະ ສ້າງໂຄງຮ່າງ.", en: "Summarize content, group ideas, and build outlines." },
-        app2_e: { vn: "Tóm tắt ghi chú thành các ý chính để ôn tập.", la: "ສະຫຼຸບບົດບັນທຶກເປັນຫົວຂໍ້ຫຼັກເພື່ອທົບທວນ.", en: "Summarize lecture notes into key review points." },
-
-        app3_t: { vn: "Hỗ trợ viết", la: "ຊ່ວຍເຫຼືອການຂຽນ", en: "Writing Assistance" },
-        app3_d: { vn: "Gợi ý dàn ý, rà soát ngữ pháp và góp ý diễn đạt.", la: "ແນະນຳໂຄງຮ່າງ, ກວດໄວຍາກອນ ແລະ ປັບປຸງການໃຊ້ຄຳ.", en: "Suggest outlines, check grammar, and refine phrasing." },
-        app3_e: { vn: "Góp ý bố cục bài thuyết trình rồi tự chỉnh sửa.", la: "ແນະນຳໂຄງສ້າງບົດນຳສະເໜີແລ້ວປັບແກ້ດ້ວຍຕົນເອງ.", en: "Review presentation structure before editing it yourself." },
-
-        app4_t: { vn: "Dịch thuật và luyện ngôn ngữ", la: "ແປພາສາ ແລະ ຝຶກພາສາ", en: "Translation & Language Practice" },
-        app4_d: { vn: "Giải thích từ vựng, dịch câu và tạo hội thoại.", la: "ອະທິບາຍຄຳສັບ, ແປປະໂຫຍກ ແລະ ສ້າງບົດສົນທະນາ.", en: "Explain vocabulary, translate sentences, and practice dialogue." },
-        app4_e: { vn: "Dịch câu tiếng Việt sang tiếng Lào và giải thích từ khó.", la: "ແປປະໂຫຍກພາສາຫວຽດນາມເປັນພາສາລາວ ແລະ ອະທິບາຍຄຳຍາກ.", en: "Translate Vietnamese sentences to Lao and explain hard words." },
-
-        app5_t: { vn: "Luyện tập và tự kiểm tra", la: "ຝຶກຊ້ອມ ແລະ ກວດສອບຕົນເອງ", en: "Practice & Self-Testing" },
-        app5_d: { vn: "Tạo câu hỏi ôn tập, gợi ý và giải thích đáp án.", la: "ສ້າງຄຳຖາມທົບທວນ, ແນະນຳ ແລະ ອະທິບາຍຄຳຕອບ.", en: "Generate review questions, hints, and answer explanations." },
-        app5_e: { vn: "Tạo câu hỏi trắc nghiệm từng câu về bài học.", la: "ສ້າງຄຳຖາມປາລາໄນເທື່ອລະຂໍ້ກ່ຽວກັບບົດຮຽນ.", en: "Create multiple-choice quizzes step by step from lessons." },
-
-        sec_prompt: {
-            vn: "3. Cách đặt câu lệnh (Prompt) hiệu quả",
-            la: "3. ວິທີການຂຽນຄຳສັ່ງ (Prompt) ໃຫ້ມີປະສິດທິພາບ",
-            en: "3. How to Write Effective Prompts"
-        },
-        prompt_intro: {
-            vn: "Một câu lệnh tốt nên bao gồm: Bối cảnh + Nhiệm vụ + Mức độ + Định dạng + Giới hạn kiểm chứng.",
-            la: "ຄຳສັ່ງທີ່ດີຄວນປະກອບມີ: ບໍລິບົດ + ໜ້າທີ່ + ລະດັບ + ຮູບແບບ + ຂໍ້ຈຳກັດໃນການກວດສອບ.",
-            en: "An effective prompt includes: Context + Task + Level + Format + Verification Constraints."
-        },
-        prompt_sample: {
-            vn: "“Tôi là sinh viên năm nhất ngành Công nghệ thông tin. Hãy giải thích khái niệm bộ nhớ đệm (Cache) bằng tiếng Việt đơn giản, trình bày thành 4 ý, kèm một ví dụ dễ hiểu. Nếu có nội dung cần kiểm chứng, hãy nhắc tôi đối chiếu với giáo trình.”",
-            la: "“ຂ້ອຍແມ່ນນັກສຶກສາປີທີ 1 ສາຂາເຕັກໂນໂລຊີຂໍ້ມູນຂ່າວສານ. ກະລຸນາອະທິບາຍແນວຄວາມຄິດໜ່ວຍຄວາມຈຳແຄສ (Cache) ດ້ວຍພາສາລາວທີ່ເຂົ້າໃຈງ່າຍ ເປັນ 4 ຫົວຂໍ້ ພ້ອມຕົວຢ່າງ 1 ອັນ. ຖ້າມີເນື້ອໃນທີ່ຕ້ອງກວດສອບ ກະລຸນາເຕືອນຂ້ອຍໃຫ້ທຽບກັບຕຳລາຮຽນ.”",
-            en: "“I am a first-year IT student. Please explain the concept of Cache memory in simple English, organized into 4 bullet points with one easy example. If anything needs verification, remind me to check my textbook.”"
-        },
-
-        sec_ethics: {
-            vn: "4. Nguyên tắc sử dụng AI an toàn và có trách nhiệm",
-            la: "4. ຫຼັກການນຳໃຊ້ AI ຢ່າງປອດໄພ ແລະ ມີຄວາມຮັບຜິດຊອບ",
-            en: "4. Safe and Responsible AI Principles"
-        },
-        eth1_t: { vn: "1. Kiểm chứng thông tin", la: "1. ກວດສອບຂໍ້ມູນ", en: "1. Fact-Checking" },
-        eth1_d: {
-            vn: "Luôn đối chiếu câu trả lời của AI với giáo trình, tài liệu chính thức hoặc ý kiến giảng viên.",
-            la: "ທຽບຄຳຕອບຂອງ AI ກັບຕຳລາຮຽນ, ເອກະສານທາງການ ຫຼື ຄຳເຫັນຂອງອາຈານສະເໝີ.",
-            en: "Always verify AI answers against textbooks, official documentation, or instructor guidance."
-        },
-        eth2_t: { vn: "2. Bảo mật dữ liệu", la: "2. ຄວາມປອດໄພຂອງຂໍ້ມູນ", en: "2. Data Privacy" },
-        eth2_d: {
-            vn: "Không nhập mật khẩu, mã OTP, thông tin cá nhân hoặc tài liệu nội bộ vào công cụ AI.",
-            la: "ບໍ່ປ້ອນລະຫັດຜ່ານ, OTP, ຂໍ້ມູນສ່ວນຕົວ ຫຼື ເອກະສານພາຍໃນເຂົ້າໃນເຄື່ອງມື AI.",
-            en: "Do not enter passwords, OTP codes, personal data, or confidential documents into AI tools."
-        },
-        eth3_t: { vn: "3. Tư duy phản biện", la: "3. ການຄິດວິເຄາະ", en: "3. Critical Thinking" },
-        eth3_d: {
-            vn: "Phân tích, chọn lọc thông tin và không phụ thuộc hoàn toàn vào kết quả do AI tạo ra.",
-            la: "ວິເຄາະ, ຄັດເລືອກຂໍ້ມູນ ແລະ ບໍ່ເພິ່ງພາຄຳຕອບຈາກ AI ຢ່າງສົມບູນ.",
-            en: "Analyze and filter information critically instead of relying completely on AI outputs."
-        },
-        eth4_t: { vn: "4. Trung thực học thuật", la: "4. ຄວາມຊື່ສັດທາງວິຊາການ", en: "4. Academic Integrity" },
-        eth4_d: {
-            vn: "Không sao chép nguyên văn để nộp bài; tự hiểu và diễn đạt lại bằng kiến thức của bản thân.",
-            la: "ບໍ່ກັອບປີ້ຂໍ້ຄວາມທັງໝົດໄປສົ່ງ; ຕ້ອງເຂົ້າໃຈ ແລະ ຂຽນໃໝ່ດ້ວຍຄວາມຮູ້ຂອງຕົນເອງ.",
-            en: "Do not copy-paste verbatim for submissions; understand and rewrite in your own words."
-        },
-
-        sec_members: {
-            vn: "5. Thành viên Nhóm 2 (05 sinh viên)",
-            la: "5. ສະມາຊິກກຸ່ມ 2 (05 ນັກສຶກສາ)",
-            en: "5. Group 2 Members (5 Students)"
-        },
-        role_1: { vn: "Điều phối", la: "ຜູ້ປະສານງານ", en: "Coordinator" },
-        task_1: {
-            vn: "Lập kế hoạch; phân công; theo dõi tiến độ; tổng hợp báo cáo.",
-            la: "ວາງແຜນ; ແບ່ງໜ້າທີ່; ຕິດຕາມຄວາມຄືບໜ້າ; ສະຫຼຸບບົດລາຍງານ.",
-            en: "Planning, task assignment, progress tracking, and report compilation."
-        },
-        role_2: { vn: "Dữ liệu", la: "ຂໍ້ມູນ", en: "Data & Research" },
-        task_2: {
-            vn: "Tìm kiếm tài liệu; chọn lọc thông tin; quản lý nguồn tham khảo.",
-            la: "ຄົ້ນຫາເອກະສານ; ຄັດເລືອກຂໍ້ມູນ; ຈັດການແຫຼ່ງອ້າງອີງ.",
-            en: "Document research, filtering reliable sources, and managing references."
-        },
-        role_3: { vn: "Giao diện", la: "ໜ້າຕາເວັບໄຊ (UI)", en: "UI / Layout" },
-        task_3: {
-            vn: "Đề xuất bố cục; thiết kế giao diện; sắp xếp điều hướng website.",
-            la: "ອອກແບບໂຄງສ້າງ; ຈັດໜ້າຕາເວັບໄຊ; ຈັດລຽງເມນູນຳທາງ.",
-            en: "Proposing layout, designing interface, and organizing navigation."
-        },
-        role_4: { vn: "Nội dung", la: "ເນື້ອໃນ", en: "Content" },
-        task_4: {
-            vn: "Biên soạn, chỉnh sửa nội dung về AI, ChatGPT và ứng dụng học tập.",
-            la: "ຮຽບຮຽງ ແລະ ແກ້ໄຂເນື້ອໃນກ່ຽວກັບ AI, ChatGPT ແລະ ການນຳໃຊ້.",
-            en: "Writing and editing content on AI, ChatGPT, and learning applications."
-        },
-        role_5: { vn: "Trình bày", la: "ການນຳສະເໜີ", en: "Presentation" },
-        task_5: {
-            vn: "Chuẩn bị hình minh họa; slide; trình bày sản phẩm và báo cáo.",
-            la: "ກຽມຮູບພາບປະກອບ; ສະໄລ້; ນຳສະເໜີຜະລິດຕະພັນ ແລະ ບົດລາຍງານ.",
-            en: "Preparing visuals, slides, product demos, and oral presentation."
-        },
-
-        footer_text: {
-            vn: "© 2026–2027 Nhóm 2 | Trường Đại học Nghệ An – Ngành Công nghệ thông tin (K13)",
-            la: "© 2026–2027 ກຸ່ມ 2 | ມະຫາວິທະຍາໄລ ເງະອານ – ສາຂາເຕັກໂນໂລຊີຂໍ້ມູນຂ່າວສານ (K13)",
-            en: "© 2026–2027 Group 2 | Nghe An University – Information Technology (K13)"
+        en: {
+            title: "Group 2 - Artificial Intelligence (AI) Applications in Learning",
+            subtitle: "Discover the power of AI in enhancing learning efficiency",
+            teamTitle: "Group 2 Members",
+            compareTitle: "Comparison: Traditional Learning vs Learning with AI",
+            thAspect: "Aspect",
+            thTrad: "Traditional Learning",
+            thAI: "Learning with AI",
+            tdAspect1: "Information Search",
+            tdTrad1: "Manual searching in books takes a lot of time",
+            tdAI1: "Summarize and find accurate info in seconds",
+            tdAspect2: "Answering Questions",
+            tdTrad2: "Wait for class to ask teachers",
+            tdAI2: "Answered 24/7 with detailed explanations",
+            tdAspect3: "Personalized Roadmap",
+            tdTrad3: "Follow the general class curriculum",
+            tdAI3: "Create a personalized learning path",
+            quizTitle: "Knowledge Check (5 Questions)",
+            fbCorrect: "Correct! You understand how to use this tool effectively.",
+            fbWrong: "Incorrect. Please review the content and try again!"
         }
     };
 
-    const langLabels = { vn: "VN", la: "LA", en: "EN" };
-
-    function renderMode(mode) {
-        const langs = mode.split('-'); // e.g. ['vn'], ['vn','la'], ['en','la']
-        document.querySelectorAll('[data-i18n]').forEach(el => {
-            const key = el.getAttribute('data-i18n');
-            const entry = i18nData[key];
-            if (!entry) return;
-
-            if (langs.length === 1) {
-                el.innerHTML = entry[langs[0]] || '';
-            } else {
-                el.innerHTML = langs.map(l =>
-                    `<span class="lang-line ${l}"><span class="tag-lang">${langLabels[l]}</span>${entry[l] || ''}</span>`
-                ).join('');
-            }
-        });
+    function switchLanguage(lang) {
+        document.getElementById('title').innerText = translations[lang].title;
+        document.getElementById('subtitle').innerText = translations[lang].subtitle;
+        document.getElementById('team-title').innerText = translations[lang].teamTitle;
+        document.getElementById('compare-title').innerText = translations[lang].compareTitle;
+        document.getElementById('th-aspect').innerText = translations[lang].thAspect;
+        document.getElementById('th-traditional').innerText = translations[lang].thTrad;
+        document.getElementById('th-ai').innerText = translations[lang].thAI;
+        document.getElementById('td-aspect-1').innerText = translations[lang].tdAspect1;
+        document.getElementById('td-trad-1').innerText = translations[lang].tdTrad1;
+        document.getElementById('td-ai-1').innerText = translations[lang].tdAI1;
+        document.getElementById('td-aspect-2').innerText = translations[lang].tdAspect2;
+        document.getElementById('td-trad-2').innerText = translations[lang].tdTrad2;
+        document.getElementById('td-ai-2').innerText = translations[lang].tdAI2;
+        document.getElementById('td-aspect-3').innerText = translations[lang].tdAspect3;
+        document.getElementById('td-trad-3').innerText = translations[lang].tdTrad3;
+        document.getElementById('td-ai-3').innerText = translations[lang].tdAI3;
+        document.getElementById('quiz-title').innerText = translations[lang].quizTitle;
+        window.currentLang = lang;
     }
 
-    function setMode(mode, btn) {
-        document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
-        if (btn) btn.classList.add('active');
-        renderMode(mode);
-    }
+    function checkAnswer(questionNum, btn) {
+        const lang = window.currentLang || 'vi';
+        const selectedOption = document.querySelector(`input[name="q${questionNum}"]:checked`);
+        const feedbackDiv = document.getElementById(`feedback-${questionNum}`);
+        feedbackDiv.style.display = 'block';
 
-    // Default mode: Vietnamese
-    renderMode('vn');
+        if (!selectedOption) {
+            feedbackDiv.className = 'feedback wrong';
+            feedbackDiv.innerText = lang === 'vi' ? 'Vui lòng chọn một đáp án.' : (lang === 'lo' ? 'ກະລຸນາເລືອກຄຳຕອບ.' : 'Please select an answer.');
+            return;
+        }
+
+        if (selectedOption.value === 'correct') {
+            feedbackDiv.className = 'feedback correct';
+            feedbackDiv.innerText = translations[lang].fbCorrect;
+        } else {
+            feedbackDiv.className = 'feedback wrong';
+            feedbackDiv.innerText = translations[lang].fbWrong;
+        }
+    }
 </script>
 
 </body>
 </html>
+```
